@@ -13,10 +13,7 @@ const OrvynApp = (() => {
         statistics: { module: StatisticsPage, title: 'Yapılacaklar — Orvyn' },
         progress: { module: ProgressPage, title: 'İstatistikler — Orvyn' },
         settings: { module: SettingsPage, title: 'Ayarlar — Orvyn' },
-        achievements: { module: AchievementsPage, title: 'Başarımlar — Orvyn' },
-        login: { module: LoginPage, title: 'Giriş Yap — Orvyn' },
-        signup: { module: SignupPage, title: 'Kayıt Ol — Orvyn' },
-        onboarding: { module: OnboardingPage, title: 'Hoş Geldiniz — Orvyn' }
+        achievements: { module: AchievementsPage, title: 'Başarımlar — Orvyn' }
     };
 
     let _currentPage = null;
@@ -39,38 +36,18 @@ const OrvynApp = (() => {
         // Listen for Firebase Auth changes
         window.addEventListener('firebase:authChanged', (e) => {
             const user = e.detail.user;
-            if (user) {
-                // If on signup or login page, redirect to home
-                if (_currentPageId === 'signup' || _currentPageId === 'login') {
-                    navigate('home');
-                }
-            } else {
-                // --- DEV MODE BYPASS ---
-                // Sadece yerel geliştirmede (localhost) aktif olur. Şimdilik devre dışı bırakıldı.
-                /*
-                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-                if (isLocal && window.FirebaseApp && typeof window.FirebaseApp.loginAsGuest === 'function') {
-                    console.log('DEV MODE: Yerel sunucu algılandı, otomatik olarak misafir girişi yapılıyor...');
+            if (!user) {
+                // Otomatik olarak misafir girişi yap
+                if (window.FirebaseApp && typeof window.FirebaseApp.loginAsGuest === 'function') {
                     window.FirebaseApp.loginAsGuest().catch(err => console.error('Auto login failed:', err));
-                    return;
-                }
-                */
-                // --- DEV MODE BYPASS SONU ---
-
-                // If not logged in and not on signup page, redirect to signup or onboarding
-                if (!localStorage.getItem('orvyn_onboarded')) {
-                    if (_currentPageId !== 'onboarding') navigate('onboarding');
-                } else if (_currentPageId !== 'signup' && _currentPageId !== 'onboarding') {
-                    navigate('signup');
                 }
             }
         });
 
         // Navigate to initial page
         let hash = window.location.hash.slice(1) || 'home';
-        
-        if (!localStorage.getItem('orvyn_onboarded')) {
-            hash = 'onboarding';
+        if (hash === 'login' || hash === 'signup' || hash === 'onboarding') {
+            hash = 'home';
         }
         
         navigate(hash);

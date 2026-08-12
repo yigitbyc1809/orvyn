@@ -400,39 +400,7 @@ const SettingsPage = (() => {
                     </div>
                 </section>
 
-                <!-- GÖRÜNÜM Section -->
-                <section class="mb-6">
-                    <h3 class="text-[11px] font-[700] text-gray-500 tracking-wider uppercase mb-2 px-3">GÖRÜNÜM</h3>
-                    <div class="glass-panel rounded-[28px] bg-white/40 dark:bg-black/20 border border-white/50 shadow-sm p-5">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">palette</span>
-                            </div>
-                            <div class="flex flex-col">
-                                <span class="text-[14px] font-[700] text-gray-800 dark:text-gray-100">Tema Rengi</span>
-                                <span class="text-[10px] font-[500] text-gray-500">Uygulamanın ana rengini seç</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 px-1" id="color-theme-picker">
-                            ${OrvynTheme.getColorThemes().map(t => {
-                                const isActive = OrvynTheme.getColorTheme() === t.id;
-                                const activeStyle = isActive 
-                                    ? `background: ${t.hex}; transform: scale(1.12); box-shadow: 0 0 0 3px white, 0 0 0 5.5px ${t.hex}, 0 4px 12px ${t.hex}44;`
-                                    : `background: ${t.hex}; box-shadow: 0 2px 6px ${t.hex}33;`;
-                                return `
-                                    <button class="color-theme-btn relative flex flex-col items-center gap-1.5 group" data-color-theme="${t.id}" title="${t.label}">
-                                        <div class="relative">
-                                            <div class="w-11 h-11 rounded-full transition-all duration-300" style="${activeStyle}">
-                                                ${isActive ? `<div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px] drop-shadow-md" style="font-variation-settings: 'FILL' 1;">check</span></div>` : ''}
-                                            </div>
-                                        </div>
-                                        <span class="text-[9px] font-[600] ${isActive ? 'text-gray-800 dark:text-gray-100' : 'text-gray-400'} transition-colors">${t.label}</span>
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                </section>
+
 
                 <!-- UYGULAMA Section -->
                 <section class="mb-6">
@@ -541,11 +509,7 @@ const SettingsPage = (() => {
                     </div>
                 </section>
 
-                <!-- Çıkış Yap -->
-                <button class="w-full h-[56px] rounded-[20px] border border-red-500/20 bg-red-500/5 text-red-500 font-[600] text-[14px] shadow-sm mb-4 hover:bg-red-500/10 transition-colors flex items-center justify-center gap-2" id="logout-btn">
-                    <span class="material-symbols-outlined text-[18px]">logout</span>
-                    ${I18n.t('btn.logout')}
-                </button>
+
             </div>
         `;
 
@@ -563,27 +527,7 @@ const SettingsPage = (() => {
             _showEditProfileModal();
         });
 
-        // Color Theme Picker
-        const colorPicker = document.getElementById('color-theme-picker');
-        if (colorPicker) {
-            colorPicker.querySelectorAll('.color-theme-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const newColor = btn.dataset.colorTheme;
-                    if (newColor && newColor !== OrvynTheme.getColorTheme()) {
-                        OrvynTheme.setColorTheme(newColor);
-                        
-                        // Find the theme label
-                        const themes = OrvynTheme.getColorThemes();
-                        const themeName = themes.find(t => t.id === newColor)?.label || newColor;
-                        
-                        Toast.show(`Tema rengi "${themeName}" olarak değiştirildi ✨`, 'success');
-                        
-                        // Re-render settings page to update the active state
-                        render();
-                    }
-                });
-            });
-        }
+
 
         // View All Achievements
         document.getElementById('view-all-achievements-btn')?.addEventListener('click', () => {
@@ -706,34 +650,7 @@ const SettingsPage = (() => {
             );
         });
 
-        // Logout
-        document.getElementById('logout-btn')?.addEventListener('click', () => {
-            Modal.showConfirm(
-                'Çıkış Yap',
-                'Hesabınızdan çıkış yapılacak. Devam etmek istiyor musunuz?',
-                async () => {
-                    // Clear local storage data so user logs out fully on device
-                    localStorage.removeItem('orvyn_data');
-                    localStorage.clear();
-                    
-                    if (window.FirebaseApp) {
-                        try {
-                            await window.FirebaseApp.logout();
-                        } catch (e) {
-                            console.error('Firebase logout failed', e);
-                        }
-                    }
-                    
-                    Toast.show('Çıkış yapılıyor...', 'info');
-                    
-                    // Reload app to login screen
-                    setTimeout(() => {
-                        window.location.hash = 'login';
-                        window.location.reload();
-                    }, 800);
-                }
-            );
-        });
+
     }
 
     function _showEditProfileModal() {

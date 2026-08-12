@@ -7,12 +7,7 @@ const OrvynTheme = (() => {
 
     // Available color themes with display metadata
     const COLOR_THEMES = [
-        { id: 'green',  label: 'Yeşil',   hex: '#1E8E3E', icon: 'eco' },
-        { id: 'blue',   label: 'Mavi',    hex: '#1A73E8', icon: 'water_drop' },
-        { id: 'red',    label: 'Kırmızı', hex: '#DC2626', icon: 'favorite' },
-        { id: 'orange', label: 'Turuncu', hex: '#EA580C', icon: 'local_fire_department' },
-        { id: 'black',  label: 'Siyah',   hex: '#1C1C1E', icon: 'dark_mode' },
-        { id: 'purple', label: 'Mor',     hex: '#7C3AED', icon: 'auto_awesome' }
+        { id: 'orange', label: 'Turuncu', hex: '#EA580C', icon: 'local_fire_department' }
     ];
 
     /**
@@ -87,13 +82,8 @@ const OrvynTheme = (() => {
      * Apply color theme to document
      */
     function _applyColorTheme(colorTheme) {
-        if (!colorTheme) colorTheme = 'orange';
-        
-        if (colorTheme === 'green') {
-            document.documentElement.removeAttribute('data-color-theme');
-        } else {
-            document.documentElement.setAttribute('data-color-theme', colorTheme);
-        }
+        colorTheme = 'orange';
+        document.documentElement.setAttribute('data-color-theme', 'orange');
 
         // Update meta theme-color
         const meta = document.querySelector('meta[name="theme-color"]');
