@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Orvyn â€” Minimal productivity and focus planner. Plan your day, stay focused, track your progress.">
+    <meta name="theme-color" content="#F2F2F7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Orvyn â€” Focus Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="manifest" href="manifest.json">
+    <!-- Custom Typography (Grandstander) -->
+    <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['"Grandstander"', 'sans-serif'],
+              },
+              "colors": {
+                      "background": "var(--color-background)",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "var(--color-surface-container-high)",
+                      "error": "var(--color-error)",
+                      "on-surface": "var(--color-on-surface)",
+                      "primary": "var(--color-primary)",
+                      "primary-fixed": "var(--color-primary-light)",
+                      "surface-dim": "rgba(255, 255, 255, 0.5)",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "surface-bright": "rgba(255, 255, 255, 0.95)",
+                      "surface-variant": "rgba(255, 255, 255, 0.6)",
+                      "surface": "var(--color-surface)",
+                      "on-secondary": "#ffffff",
+                      "outline": "var(--color-outline)",
+                      "secondary-container": "var(--color-secondary-container)",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#d4e3ff",
+                      "tertiary-container": "#c4c4c3",
+                      "surface-container-highest": "rgba(255, 255, 255, 0.9)",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary-fixed-dim": "var(--color-primary-dark)",
+                      "secondary": "var(--color-secondary)",
+                      "on-background": "var(--color-on-surface)",
+                      "tertiary": "#5d5f5e",
+                      "surface-container-lowest": "rgba(255, 255, 255, 0.4)",
+                      "on-primary-fixed": "#ffffff",
+                      "on-primary-fixed-variant": "#4240B0",
+                      "inverse-on-surface": "#f3f0ee",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "primary-container": "var(--color-primary-bg)",
+                      "surface-container-low": "rgba(255, 255, 255, 0.6)",
+                      "inverse-surface": "#31302f",
+                      "surface-container": "var(--color-surface-container)",
+                      "on-secondary-container": "#ffffff",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-tertiary-container": "#4f5151",
+                      "inverse-primary": "var(--color-primary)",
+                      "on-secondary-fixed": "#ffffff",
+                      "on-primary-container": "var(--color-primary)",
+                      "on-surface-variant": "var(--color-on-surface-variant)",
+                      "surface-tint": "var(--color-primary)",
+                      "outline-variant": "var(--color-outline-variant)",
+                      "tertiary-fixed-dim": "#c6c7c6",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1.25rem",
+                      "lg": "1.75rem",
+                      "xl": "2.25rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "glass-padding": "24px",
+                      "gutter": "16px",
+                      "safe-margin": "24px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px"
+              }
+            }
+          }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+
+
+        <main id="page-content"></main>
+        <nav id="bottom-nav"></nav>
+    </div>
+
+    <!-- Core Modules -->
+    <script src="javascript/i18n.js"></script>
+    <script src="javascript/data/achievements_data.js"></script>
+    <script src="javascript/store.js"></script>
+    <script src="javascript/theme.js"></script>
+    <script src="javascript/audio.js"></script>
+    <script src="javascript/planner.js"></script>
+    <script src="javascript/timer.js"></script>
+    <script src="javascript/stats.js"></script>
+    <script src="javascript/charts.js"></script>
+    <script src="javascript/export.js"></script>
+
+    <!-- Components -->
+    <script src="components/header.js"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/timerCircle.js"></script>
+    <script src="components/modal.js"></script>
+    <script src="components/toast.js"></script>
+    <script src="components/taskCard.js"></script>
+    <script src="components/smartRouteBuilder.js"></script>
+
+    <!-- Pages -->
+    <script src="pages/home.js"></script>
+    <script src="pages/focus.js"></script>
+    <script src="pages/pomodoro.js"></script>
+    <script src="pages/calendar.js"></script>
+    <script src="pages/statistics.js"></script>
+    <script src="pages/progress.js"></script>
+    <script src="pages/settings.js"></script>
+    <script src="pages/achievements.js"></script>
+    <script src="pages/onboarding.js"></script>
+    <script src="pages/login.js"></script>
+    <script src="pages/signup.js"></script>
+
+    <!-- App Init -->
+    <script src="javascript/app.js"></script>
+    
+    <!-- Firebase -->
+    <script type="module" src="firebase/init.js"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(error => {
+                    console.log('ServiceWorker registration failed: ', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
